@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Open in Claude</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;font:17px/1.45 system-ui,sans-serif;background:light-dark(#fff,#191210);color:light-dark(#1b1210,#f8ece6)}
+a{font-size:22px;font-weight:700;padding:18px 34px;border-radius:14px;background:light-dark(#2438e0,#9aa6ff);color:light-dark(#fff,#191210);text-decoration:none}
+p{margin:0;max-width:30em}
+</style></head><body>
+<a id="go" hidden>Open Claude</a>
+<p id="say">Nothing to open. This page needs a link that carries a request.</p>
+<script>
+// Opens a new Claude Code session from the part of the address after #, which browsers do not send to the server.
+// It can only ever open claude://code/new, with these settings, and nothing runs until the person presses send.
+const given = new URLSearchParams(location.hash.slice(1)), parts = [];
+for (const name of ['environment', 'folder', 'q']) if (given.get(name)) parts.push(name + '=' + encodeURIComponent(given.get(name)));
+if (given.get('q')) {
+  const go = document.getElementById('go');
+  go.href = 'claude://code/new?' + parts.join('&');
+  go.hidden = false;
+  document.getElementById('say').textContent = 'If Claude does not open by itself, tap the button. Read the request before you send it.';
+  location.href = go.href;
+}
+</script></body></html>
